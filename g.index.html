@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #4a1e4d;
+            --soft-purple: #9d81ba;
+            --lavender: #e0d1ed;
+            --retro-pink: #ffb7c5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--lavender);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Background Elements --- */
+        .background-decor {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* --- Watermark --- */
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: var(--deep-purple);
+            opacity: 0.5;
+            z-index: 100;
+            letter-spacing: 1px;
+        }
+
+        /* --- Slideshow Logic --- */
+        #main-content {
+            display: none; /* Hidden until button click */
+            height: 100vh;
+            width: 100vw;
+            transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- Components --- */
+        .btn-retro {
+            background-color: var(--deep-purple);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(74, 30, 77, 0.3);
+            transition: 0.4s ease;
+            z-index: 10;
+        }
+
+        .btn-retro:hover {
+            transform: scale(1.05) rotate(-2deg);
+            background-color: var(--soft-purple);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 12px 12px 0px var(--soft-purple);
+            max-width: 80%;
+            border: 3px solid var(--deep-purple);
+            transform: rotate(1deg);
+        }
+
+        h1 { font-family: 'Pacifico', cursive; color: var(--deep-purple); font-size: 3.2rem; margin-bottom: 10px; }
+        p { font-size: 1.2rem; color: #555; }
+        
+        .letter-box {
+            background: #fff;
+            padding: 30px;
+            border: 2px dashed var(--soft-purple);
+            max-width: 500px;
+            line-height: 1.8;
+            color: #444;
+            text-align: left;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Music Note Indicator */
+        .music-note {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="watermark">Happy Valentine's Day, My Love. I Love You always</div>
+    <div class="music-note" id="music-icon">🎵</div>
+
+    <div class="background-decor" id="bg-decor"></div>
+
+    <audio id="loveSong" loop>
+        <source src="https://www.mboxdrive.com/the-only-exception-piano.mp3" type="audio/mpeg">
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kevin_MacLeod/Impact/Kevin_MacLeod_-_01_-_Impact_Andante.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="landing-page" class="slide">
+        <h1>For My Special Someone...</h1>
+        <button class="btn-retro" onclick="startExperience()">Open Your Heart ❤️</button>
+    </div>
+
+    <div id="main-content">
+        <section class="slide">
+            <div class="card">
+                <h1>Hi Beautiful ✨</h1>
+                <p>Every moment with you feels like a dream I never want to wake up from.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <h1>My Favorite View ☁️</h1>
+                <p>The world is big, but my favorite place will always be right next to you.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <h1>A Love that Blooms 🌸</h1>
+                <p>Thank you for being the person who makes everything brighter.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="card">
+                <h1>To My Only Exception</h1>
+                <div class="letter-box">
+                    My Dearest Jade,<br><br>
+                    I used to think love like this only existed in songs, but then I met you. You are my best friend, my home, and my greatest adventure. <br><br>
+                    Thank you for being you. I love you more than words can say.<br><br>
+                    Forever Yours, <br>
+                    Ian~
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const audio = document.getElementById('loveSong');
+        const mainContent = document.getElementById('main-content');
+        const landingPage = document.getElementById('landing-page');
+        const musicIcon = document.getElementById('music-icon');
+
+        function startExperience() {
+            // Play Music
+            audio.play().catch(error => console.log("Audio play delayed by browser"));
+            
+            // UI Transitions
+            landingPage.style.display = 'none';
+            mainContent.style.display = 'block';
+            musicIcon.style.display = 'block';
+            
+            initScroll();
+        }
+
+        let currentSlide = 0;
+        const totalSlides = 4;
+
+        function initScroll() {
+            window.addEventListener('wheel', (e) => {
+                if (e.deltaY > 0 && currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                } else if (e.deltaY < 0 && currentSlide > 0) {
+                    currentSlide--;
+                }
+                mainContent.style.transform = `translateY(-${currentSlide * 100}vh)`;
+            });
+
+            // Touch support for mobile
+            let touchstartY = 0;
+            window.addEventListener('touchstart', e => touchstartY = e.touches[0].clientY);
+            window.addEventListener('touchend', e => {
+                let touchendY = e.changedTouches[0].clientY;
+                if (touchstartY > touchendY + 50 && currentSlide < totalSlides - 1) currentSlide++;
+                if (touchstartY < touchendY - 50 && currentSlide > 0) currentSlide--;
+                mainContent.style.transform = `translateY(-${currentSlide * 100}vh)`;
+            });
+        }
+
+        // Generate Background Decorations
+        const decorContainer = document.getElementById('bg-decor');
+        const items = ['💜', '☁️', '🌸', '✨', '💖', '☁️', '🌷'];
+        
+        for (let i = 0; i < 40; i++) {
+            const div = document.createElement('div');
+            div.className = 'floating';
+            div.innerHTML = items[Math.floor(Math.random() * items.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.top = Math.random() * 100 + 'vh';
+            div.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            div.style.animationDelay = (Math.random() * 5) + 's';
+            div.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            decorContainer.appendChild(div);
+        }
+    </script>
+</body>
+</html>
